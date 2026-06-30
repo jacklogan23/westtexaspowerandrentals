@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>West Texas Power &amp; Rentals — Generators &amp; Temporary Power | I-20 Data-Center Corridor</title>
+<meta name="description" content="Generators & temporary power, light towers, skid steers & aerial lifts for the West Texas data-center and energy build-out. Same-corridor delivery on I-20. Get a fixed quote in 24 hours.">
+<!-- ============================================================
+   CONFIG — edit these before going live (also see README):
+   • Phone:            search/replace  (325) 261-3740  and  +13252613740
+   • Form endpoint:    replace  YOUR_FORMSPREE_ID  (formspree.io → new form)
+   • Brand name:       search/replace  West Texas Power &amp; Rentals
+   • Analytics:        paste your Google Analytics / Ads tag where marked
+   ============================================================ -->
+<style>
+  :root{
+    --bg:#0f141a;--panel:#161d26;--panel2:#1c2530;--ink:#eef2f6;--muted:#9fb0c0;
+    --line:#2a3644;--amber:#ffb01f;--amber-d:#e09600;--green:#27c08a;--accent:#2f7fd1;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{font-family:-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(15,20,26,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px;}
+  .logo{font-weight:800;font-size:20px;letter-spacing:-.3px;}
+  .logo span{color:var(--amber);}
+  .nav-cta{display:flex;align-items:center;gap:14px;}
+  .phone{font-weight:700;color:var(--amber);font-size:15px;white-space:nowrap;}
+  .btn{display:inline-block;background:var(--amber);color:#0f141a;font-weight:800;padding:11px 18px;border-radius:8px;font-size:14px;border:none;cursor:pointer;transition:.15s;}
+  .btn:hover{background:var(--amber-d);}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);}
+  .btn.lg{padding:15px 26px;font-size:16px;}
+  .hidemob{display:inline;}
+  /* hero */
+  .hero{position:relative;padding:64px 0 56px;background:
+     radial-gradient(1100px 420px at 80% -10%, rgba(47,127,209,.18), transparent),
+     radial-gradient(800px 380px at 0% 110%, rgba(255,176,31,.12), transparent);}
+  .eyebrow{display:inline-block;background:var(--panel2);border:1px solid var(--line);color:var(--amber);font-weight:700;font-size:12px;letter-spacing:.5px;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:18px;}
+  h1{font-size:46px;line-height:1.05;letter-spacing:-1px;font-weight:800;max-width:780px;}
+  h1 em{color:var(--amber);font-style:normal;}
+  .sub{color:var(--muted);font-size:18px;margin-top:18px;max-width:620px;}
+  .hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px;align-items:center;}
+  .reassure{color:var(--muted);font-size:13px;margin-top:14px;}
+  .reassure b{color:var(--green);}
+  /* trust strip */
+  .trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--panel);}
+  .trust .wrap{display:flex;flex-wrap:wrap;gap:10px 28px;padding:16px 20px;color:var(--muted);font-size:13.5px;font-weight:600;align-items:center;justify-content:center;}
+  .trust .dot{color:var(--amber);}
+  /* sections */
+  section{padding:60px 0;}
+  .sec-head{text-align:center;max-width:680px;margin:0 auto 36px;}
+  .sec-head h2{font-size:32px;letter-spacing:-.5px;}
+  .sec-head p{color:var(--muted);margin-top:10px;font-size:16px;}
+  /* equipment grid */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px;transition:.15s;}
+  .card:hover{border-color:var(--amber);transform:translateY(-2px);}
+  .card.feature{grid-column:span 3;background:linear-gradient(120deg,#1c2530,#161d26);border-color:var(--amber);}
+  .card .ico{font-size:26px;}
+  .card h3{font-size:18px;margin:10px 0 6px;}
+  .card.feature h3{font-size:22px;}
+  .card p{color:var(--muted);font-size:14px;}
+  .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;}
+  .tag{background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:12px;padding:4px 9px;border-radius:6px;}
+  .feature .badge{display:inline-block;background:var(--amber);color:#0f141a;font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:8px;}
+  /* why */
+  .why{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .why .item h3{color:var(--amber);font-size:17px;margin-bottom:6px;}
+  .why .item p{color:var(--muted);font-size:14px;}
+  /* form */
+  .form-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+  .form-left h2{font-size:30px;letter-spacing:-.5px;}
+  .form-left p{color:var(--muted);margin-top:12px;font-size:15px;}
+  .checklist{list-style:none;margin-top:20px;}
+  .checklist li{padding:8px 0 8px 28px;position:relative;color:var(--ink);font-size:15px;}
+  .checklist li::before{content:"✓";position:absolute;left:0;color:var(--green);font-weight:800;}
+  .callbox{margin-top:24px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:18px;}
+  .callbox .num{font-size:26px;font-weight:800;color:var(--amber);}
+  form{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:26px;}
+  .field{margin-bottom:14px;}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px;}
+  input,select,textarea{width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:9px;color:var(--ink);font-size:15px;padding:12px 13px;font-family:inherit;}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--amber);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  .submit{width:100%;margin-top:6px;font-size:16px;padding:15px;}
+  .formnote{color:var(--muted);font-size:12px;margin-top:12px;text-align:center;}
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:34px 0;color:var(--muted);font-size:13px;}
+  .foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;}
+  .foot a{color:var(--amber);font-weight:600;}
+  @media(max-width:860px){
+    h1{font-size:34px;}.grid,.why-grid{grid-template-columns:1fr;}.card.feature{grid-column:span 1;}
+    .form-wrap{grid-template-columns:1fr;}.row2{grid-template-columns:1fr;}.hidemob{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- PASTE Google Analytics / Google Ads conversion tag here -->
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">West Texas <span>Power</span> &amp; Rentals</div>
+    <div class="nav-cta">
+      <a class="phone hidemob" href="tel:+13252613740">📞 (325) 261-3740</a>
+      <a class="btn" href="#quote">Get a Quote</a>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="wrap">
+    <span class="eyebrow">Now serving the I-20 / Colorado City • Sweetwater • Abilene corridor</span>
+    <h1>Generators &amp; equipment for the <em>West Texas build-out</em> — staged right on I-20.</h1>
+    <p class="sub">Generators and temporary power first — plus light towers, skid steers, aerial lifts and secure laydown space right on I-20. Same-corridor delivery for data-center, energy and civil crews — no waiting on iron from Dallas.</p>
+    <div class="hero-cta">
+      <a class="btn lg" href="#quote">Get a fixed quote in 24 hours →</a>
+      <a class="btn lg ghost" href="tel:+13252613740">📞 Call (325) 261-3740</a>
+    </div>
+    <p class="reassure">⚡ <b>Power specialists.</b> Generators from site power to commissioning-grade sets &nbsp;•&nbsp; Local yard at the SH-139 interchange &nbsp;•&nbsp; Day / week / month terms</p>
+  </div>
+</div>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <span><span class="dot">●</span> Data-center construction</span>
+    <span><span class="dot">●</span> Transmission &amp; substation</span>
+    <span><span class="dot">●</span> Solar / BESS / wind</span>
+    <span><span class="dot">●</span> Oilfield &amp; pipeline</span>
+    <span><span class="dot">●</span> Civil &amp; road contractors</span>
+  </div>
+</div>
+
+<!-- EQUIPMENT -->
+<section id="equipment">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>What we rent</h2>
+      <p>Built around what a data-center and energy build actually burns through. Tell us the job — we'll spec it.</p>
+    </div>
+    <div class="grid">
+
+      <div class="card feature">
+        <span class="badge">⚡ Our specialty</span>
+        <h3>Temporary Power &amp; Generators</h3>
+        <p>Diesel &amp; natural-gas gensets from job-site power to large commissioning-grade sets, plus distribution (spider boxes, cable), fuel tanks and load banks. Backed by a dedicated power fleet — when the grid isn't ready, we are.</p>
+        <div class="tags">
+          <span class="tag">20–500 kW towable</span><span class="tag">500 kW–2 MW skid</span>
+          <span class="tag">Commissioning sets</span><span class="tag">Distribution &amp; cable</span>
+          <span class="tag">Fuel &amp; load banks</span><span class="tag">Hybrid / battery</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="ico">💡</div><h3>Light Towers</h3>
+        <p>Diesel &amp; solar/hybrid light towers for night shifts, security lighting and 24/7 sites.</p>
+        <div class="tags"><span class="tag">Diesel</span><span class="tag">Solar / hybrid</span><span class="tag">Balloon lights</span></div>
+      </div>
+
+      <div class="card">
+        <div class="ico">🚜</div><h3>Skid Steers &amp; Track Loaders</h3>
+        <p>Compact dirt-movers with the attachments crews ask for — the workhorse of site prep.</p>
+        <div class="tags"><span class="tag">Wheeled &amp; CTL</span><span class="tag">Buckets / forks</span><span class="tag">Augers / breakers</span></div>
+      </div>
+
+      <div class="card">
+        <div class="ico">🔼</div><h3>Aerial Lifts</h3>
+        <p>Boom &amp; scissor lifts for electrical, mechanical and fire-protection install at height.</p>
+        <div class="tags"><span class="tag">Boom lifts</span><span class="tag">Scissor lifts</span><span class="tag">Man lifts</span></div>
+      </div>
+
+      <div class="card">
+        <div class="ico">🛠️</div><h3>Laydown &amp; Staging Space</h3>
+        <p>Secure, fenced laydown/staging space on I-20 at the SH-139 interchange — plus office trailers, temp fencing, fuel &amp; dust control.</p>
+        <div class="tags"><span class="tag">Laydown yard</span><span class="tag">Office trailers</span><span class="tag">Fuel &amp; water</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<div class="why">
+  <section>
+    <div class="wrap">
+      <div class="sec-head"><h2>Why crews call us first</h2></div>
+      <div class="why-grid">
+        <div class="item"><h3>On the corridor, not in Dallas</h3><p>Our yard sits on I-20 at the SH-139 interchange — heavy-haul access and short hauls to Colorado City, Sweetwater and Abilene jobsites.</p></div>
+        <div class="item"><h3>Power is our edge</h3><p>Generators and temporary power are our core. Site power or commissioning-grade sets, sized and delivered fast.</p></div>
+        <div class="item"><h3>One number, whole job</h3><p>Power, light towers, lifts, skid steers and secure laydown space from one local team — sized, delivered and picked up on the corridor.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- QUOTE FORM -->
+<section id="quote">
+  <div class="wrap">
+    <div class="form-wrap">
+      <div class="form-left">
+        <h2>Tell us what you need on site.</h2>
+        <p>Give us the basics and we'll send a fixed-price quote within 24 hours — including availability and delivery to your jobsite on the corridor.</p>
+        <ul class="checklist">
+          <li>Fixed-price quote in 24 hours</li>
+          <li>Day, week or month terms</li>
+          <li>Delivery &amp; pickup on the I-20 corridor</li>
+          <li>No obligation — just tell us the job</li>
+        </ul>
+        <div class="callbox">
+          <div>Need it now? Call our yard:</div>
+          <a class="num" href="tel:+13252613740">(325) 261-3740</a>
+          <div style="color:var(--muted);font-size:13px;margin-top:4px;">Mon–Sat, 7am–7pm CT</div>
+        </div>
+      </div>
+
+      <!-- Formspree: create a free form at formspree.io and paste its ID below -->
+      <form action="https://formspree.io/f/xqevdopp" method="POST">
+        <div class="field">
+          <label for="name">Name *</label>
+          <input id="name" name="name" required placeholder="Your name">
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="company">Company</label>
+            <input id="company" name="company" placeholder="Company / crew">
+          </div>
+          <div class="field">
+            <label for="phone">Phone *</label>
+            <input id="phone" name="phone" type="tel" required placeholder="(325) 000-0000">
+          </div>
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="you@company.com">
+        </div>
+        <div class="field">
+          <label for="equipment">What do you need? *</label>
+          <select id="equipment" name="equipment" required>
+            <option value="">Select equipment…</option>
+            <option>Generators / temporary power</option>
+            <option>Light towers</option>
+            <option>Skid steers / track loaders</option>
+            <option>Aerial lifts (boom / scissor)</option>
+            <option>Laydown / staging space</option>
+            <option>Multiple / not sure — help me spec it</option>
+          </select>
+        </div>
+        <div class="row2">
+          <div class="field">
+            <label for="duration">How long?</label>
+            <select id="duration" name="duration">
+              <option value="">Select…</option>
+              <option>A few days</option><option>1–4 weeks</option>
+              <option>1–6 months</option><option>6+ months</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="location">Jobsite / city</label>
+            <input id="location" name="location" placeholder="e.g. Sweetwater, TX">
+          </div>
+        </div>
+        <div class="field">
+          <label for="message">Anything else?</label>
+          <textarea id="message" name="message" rows="3" placeholder="Project, dates, quantities, power load…"></textarea>
+        </div>
+        <!-- hidden tracking + anti-spam -->
+        <input type="hidden" name="_subject" value="New quote request — West Texas Power & Rentals">
+        <input type="text" name="_gotcha" style="display:none">
+        <button class="btn submit" type="submit">Send my quote request →</button>
+        <p class="formnote">We'll reply within 24 hours. No spam, no obligation.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div><strong>West Texas Power &amp; Rentals</strong> — Generators &amp; Equipment<br>Serving the I-20 corridor: Colorado City · Sweetwater · Abilene · Mitchell &amp; Nolan Counties</div>
+    <div style="text-align:right;">
+      <a href="tel:+13252613740">(325) 261-3740</a><br>
+      <a href="mailto:jackmarcus@marcusbuild.com">jackmarcus@marcusbuild.com</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

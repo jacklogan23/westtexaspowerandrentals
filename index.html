@@ -66,6 +66,26 @@
   .tags{margin-top:12px;display:flex;flex-wrap:wrap;gap:7px;}
   .tag{background:var(--panel2);border:1px solid var(--line);color:var(--ink);font-size:12px;padding:4px 9px;border-radius:6px;}
   .feature .badge{display:inline-block;background:var(--amber);color:#0f141a;font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:6px;margin-bottom:8px;}
+  /* expandable equipment cards + image thumbnails */
+  details.card{padding:0;overflow:hidden;}
+  details.card summary{list-style:none;cursor:pointer;display:block;}
+  details.card summary::-webkit-details-marker{display:none;}
+  .thumb{display:flex;align-items:center;justify-content:center;height:142px;background:radial-gradient(130% 130% at 50% 0%,#243140,#10161d);border-bottom:1px solid var(--line);color:var(--amber);}
+  .card.feature .thumb{height:172px;}
+  .thumb svg{width:60%;height:74%;}
+  .cbody{padding:20px 22px;}
+  .cbody h3{font-size:18px;margin:8px 0 6px;}
+  .card.feature .cbody h3{font-size:22px;}
+  .cbody p{color:var(--muted);font-size:14px;}
+  .more{display:inline-block;margin-top:14px;color:var(--amber);font-weight:700;font-size:13px;}
+  .more::after{content:" ▾";}
+  details[open] .more::after{content:" ▴";}
+  .detail{padding:2px 22px 22px;}
+  .items{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:7px 20px;margin:6px 0 0;padding:0;}
+  .card.feature .items{grid-template-columns:repeat(3,1fr);}
+  .items li{font-size:13.5px;color:var(--ink);padding-left:15px;position:relative;}
+  .items li::before{content:"–";position:absolute;left:0;color:var(--amber);font-weight:700;}
+  .btn.sm{padding:10px 16px;font-size:13px;margin-top:18px;}
   /* why */
   .why{background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
@@ -95,6 +115,7 @@
   @media(max-width:860px){
     h1{font-size:34px;}.grid,.why-grid{grid-template-columns:1fr;}.card.feature{grid-column:span 1;}
     .form-wrap{grid-template-columns:1fr;}.row2{grid-template-columns:1fr;}.hidemob{display:none;}
+    .items,.card.feature .items{grid-template-columns:1fr;}
   }
 </style>
 </head>
@@ -117,7 +138,7 @@
   <div class="wrap">
     <span class="eyebrow">Now serving the I-20 / Colorado City • Sweetwater • Abilene corridor</span>
     <h1>Generators &amp; equipment for the <em>West Texas build-out</em> — staged right on I-20.</h1>
-    <p class="sub">Generators and temporary power first — plus light towers, earthmoving, trenchers, lifts, trailers and secure laydown space right on I-20. Same-corridor delivery for data-center, energy and civil crews — no waiting on iron from Dallas.</p>
+    <p class="sub">Generators and temporary power first — plus light towers, earthmoving, trenchers, lifts, trailers, secure laydown and industrial outdoor storage right on I-20. Same-corridor delivery for data-center, energy and civil crews — no waiting on iron from Dallas.</p>
     <div class="hero-cta">
       <a class="btn lg" href="#quote">Get a fixed quote in 24 hours →</a>
       <a class="btn lg ghost" href="tel:+13252613740">📞 Call (325) 261-3740</a>
@@ -144,61 +165,264 @@
       <h2>What we rent</h2>
       <p>Built around what a data-center and energy build actually burns through. Tell us the job — we'll spec it.</p>
     </div>
+    <p style="text-align:center;color:var(--muted);font-size:14px;margin:-22px auto 30px;max-width:540px;">Tap any category to see the equipment we rent in it.</p>
     <div class="grid">
 
-      <div class="card feature">
-        <span class="badge">⚡ Our specialty</span>
-        <h3>Temporary Power &amp; Generators</h3>
-        <p>Diesel &amp; natural-gas gensets from job-site power to large commissioning-grade sets — plus everything that moves and conditions the power: distribution and I-Line panels, step-down transformers, spider boxes &amp; cable, load banks, inverters, battery energy storage and fuel tanks. Sized to your load, not a model number. When the grid isn't ready, we are.</p>
-        <div class="tags">
-          <span class="tag">Portable &amp; towable sets</span><span class="tag">Job-site to 500 kW+</span>
-          <span class="tag">500 kW–2 MW skid</span><span class="tag">Distribution &amp; I-Line panels</span>
-          <span class="tag">Step-down transformers</span><span class="tag">Load banks &amp; inverters</span>
-          <span class="tag">Battery energy storage</span><span class="tag">Spider boxes, cable &amp; fuel</span>
+      <details class="card feature" open>
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="20" y="28" width="72" height="32" rx="4"/>
+              <path d="M28 36v16M34 36v16M40 36v16"/>
+              <rect x="56" y="38" width="28" height="14" rx="2"/>
+              <path d="M70 40l-5 6h6l-5 6"/>
+              <path d="M84 28v-9h10"/>
+              <path d="M16 60h80"/><path d="M26 60v6M86 60v6"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <span class="badge">⚡ Our specialty</span>
+            <h3>Temporary Power &amp; Generators</h3>
+            <p>Diesel &amp; natural-gas gensets from job-site power to large commissioning-grade sets — plus everything that moves and conditions the power: distribution &amp; I-Line panels, step-down transformers, spider boxes &amp; cable, load banks, inverters, battery energy storage and fuel tanks. Sized to your load, not a model number.</p>
+            <span class="more">View all power equipment</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Generator — 12 kW (job-site / tooling)</li>
+            <li>Generator — 100 kW</li>
+            <li>Generator — 120 kW</li>
+            <li>Generator — 140 kW</li>
+            <li>Generator — 160 kW</li>
+            <li>Generator — 175 kW</li>
+            <li>Generator — 190 kW</li>
+            <li>Generator — 500 kW</li>
+            <li>Skid sets — 500 kW to 2 MW</li>
+            <li>Portable generators</li>
+            <li>400 A I-Line panel</li>
+            <li>400 A splitter panel</li>
+            <li>800 A I-Line panel</li>
+            <li>1200 A I-Line panel</li>
+            <li>15 kVA step-down panel (480→110 V)</li>
+            <li>30 kVA step-down panel</li>
+            <li>45 kVA step-down panel (Cl. I, Div 2)</li>
+            <li>Spider boxes &amp; cable</li>
+            <li>Load banks</li>
+            <li>Inverters</li>
+            <li>Battery energy storage</li>
+            <li>Fuel tanks &amp; containment</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Generators / temporary power">Request a power quote →</a>
         </div>
-      </div>
+      </details>
 
-      <div class="card">
-        <div class="ico">💡</div><h3>Light Towers</h3>
-        <p>Diesel &amp; solar/hybrid light towers for night shifts, security lighting and 24/7 sites.</p>
-        <div class="tags"><span class="tag">Diesel</span><span class="tag">Solar / hybrid</span><span class="tag">Balloon lights</span></div>
-      </div>
+      <details class="card">
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="32" y="50" width="46" height="13" rx="3"/>
+              <circle cx="40" cy="66" r="4"/><circle cx="70" cy="66" r="4"/>
+              <path d="M55 50V20"/><path d="M38 16h34"/>
+              <rect x="38" y="9" width="9" height="7" rx="1"/><rect x="63" y="9" width="9" height="7" rx="1"/>
+              <path d="M42 17l-7 9M68 17l7 9" stroke-dasharray="2 3"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <h3>Light Towers</h3>
+            <p>Diesel &amp; solar/hybrid light towers for night shifts, security lighting and 24/7 sites.</p>
+            <span class="more">View items</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Diesel light tower</li>
+            <li>Solar / hybrid light tower</li>
+            <li>LED light tower</li>
+            <li>Balloon light</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Light towers">Request a quote →</a>
+        </div>
+      </details>
 
-      <div class="card">
-        <div class="ico">🚜</div><h3>Skid Steers &amp; Track Loaders</h3>
-        <p>Compact dirt-movers with the attachments crews ask for — the workhorse of site prep.</p>
-        <div class="tags"><span class="tag">Wheeled &amp; CTL</span><span class="tag">Buckets / forks</span><span class="tag">Augers / breakers</span></div>
-      </div>
+      <details class="card">
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M44 54h34V40H58l-6-10H44z"/>
+              <circle cx="50" cy="58" r="7"/><circle cx="72" cy="58" r="7"/>
+              <path d="M44 44L20 49"/><path d="M20 49l-6 8h11z"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <h3>Skid Steers &amp; Track Loaders</h3>
+            <p>Compact dirt-movers with the attachments crews ask for — the workhorse of site prep.</p>
+            <span class="more">View items</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Wheeled skid steer (65–75 HP)</li>
+            <li>Compact track loader</li>
+            <li>Stand-on skid steer</li>
+            <li>Bucket attachment</li>
+            <li>Pallet forks</li>
+            <li>Auger drive</li>
+            <li>Hydraulic breaker</li>
+            <li>Grapple bucket</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Skid steers / track loaders">Request a quote →</a>
+        </div>
+      </details>
 
-      <div class="card">
-        <div class="ico">🔼</div><h3>Aerial Lifts</h3>
-        <p>Boom &amp; scissor lifts for electrical, mechanical and fire-protection install at height.</p>
-        <div class="tags"><span class="tag">Boom lifts</span><span class="tag">Scissor lifts</span><span class="tag">Man lifts</span></div>
-      </div>
+      <details class="card">
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="40" y="16" width="42" height="10" rx="2"/>
+              <path d="M46 26l30 18M76 26L46 44M46 44l30 18M76 44L46 62"/>
+              <rect x="42" y="62" width="38" height="9" rx="2"/>
+              <circle cx="50" cy="74" r="3"/><circle cx="72" cy="74" r="3"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <h3>Aerial Lifts</h3>
+            <p>Boom &amp; scissor lifts for electrical, mechanical and fire-protection install at height.</p>
+            <span class="more">View items</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Scissor lift</li>
+            <li>Boom lift</li>
+            <li>Towable man lift</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Aerial lifts (boom / scissor)">Request a quote →</a>
+        </div>
+      </details>
 
-      <div class="card">
-        <div class="ico">⛏️</div><h3>Excavators &amp; Backhoes</h3>
-        <p>Mini excavators and backhoe loaders for trenching, foundations and site prep across the corridor.</p>
-        <div class="tags"><span class="tag">Mini excavators</span><span class="tag">Backhoe loaders</span><span class="tag">Buckets &amp; thumbs</span></div>
-      </div>
+      <details class="card">
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="20" y="48" width="40" height="13" rx="4"/>
+              <circle cx="28" cy="61" r="3"/><circle cx="40" cy="61" r="3"/><circle cx="52" cy="61" r="3"/>
+              <rect x="30" y="32" width="22" height="16" rx="2"/>
+              <path d="M52 40l24-6 8 16"/><path d="M84 50l-5 11h11z"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <h3>Excavators &amp; Backhoes</h3>
+            <p>Mini excavators and backhoe loaders for trenching, foundations and site prep across the corridor.</p>
+            <span class="more">View items</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Mini excavator</li>
+            <li>Backhoe loader</li>
+            <li>Utility tractor w/ loader</li>
+            <li>Excavator bucket &amp; thumb</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Excavators / backhoes">Request a quote →</a>
+        </div>
+      </details>
 
-      <div class="card">
-        <div class="ico">🔧</div><h3>Trenchers &amp; Attachments</h3>
-        <p>Trenchers, augers, grapples and breakers for power, conduit and utility work — fast change-outs.</p>
-        <div class="tags"><span class="tag">Trenchers</span><span class="tag">Augers</span><span class="tag">Grapples &amp; breakers</span></div>
-      </div>
+      <details class="card">
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="28" y="30" width="30" height="20" rx="3"/>
+              <circle cx="36" cy="54" r="5"/><circle cx="52" cy="54" r="5"/>
+              <path d="M58 38l26 20"/>
+              <path d="M84 58l-7 7 7 5 5-7z"/>
+              <path d="M62 42l5 4M68 46l5 4M74 50l5 4" stroke="#ffb01f"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <h3>Trenchers &amp; Attachments</h3>
+            <p>Trenchers, augers, grapples and breakers for power, conduit and utility work — fast change-outs.</p>
+            <span class="more">View items</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Walk-behind / attachment trencher</li>
+            <li>Auger</li>
+            <li>Grapple bucket</li>
+            <li>Tiller</li>
+            <li>Land plane</li>
+            <li>Concrete mixer</li>
+            <li>Tree grubber</li>
+            <li>Hydraulic breaker</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Trenchers / attachments">Request a quote →</a>
+        </div>
+      </details>
 
-      <div class="card">
-        <div class="ico">🚚</div><h3>Trailers &amp; Site Support</h3>
-        <p>Dump &amp; utility trailers, air compressors, compactors and pressure washers to keep the job moving.</p>
-        <div class="tags"><span class="tag">Dump &amp; utility trailers</span><span class="tag">Air compressors</span><span class="tag">Compaction</span></div>
-      </div>
+      <details class="card">
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 38l8-8h36l8 8v20H22z"/>
+              <path d="M74 50h20v8H74"/>
+              <circle cx="40" cy="62" r="5"/><circle cx="58" cy="62" r="5"/>
+              <path d="M22 46h52"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <h3>Trailers &amp; Site Support</h3>
+            <p>Dump &amp; utility trailers, air compressors, compactors and pressure washers to keep the job moving.</p>
+            <span class="more">View items</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Dump trailer</li>
+            <li>Utility trailer</li>
+            <li>Tilt-deck gooseneck trailer</li>
+            <li>Air compressor</li>
+            <li>Plate compactor</li>
+            <li>Pressure washer</li>
+            <li>Concrete saw</li>
+            <li>Core drilling rig</li>
+            <li>Hydraulic jacks &amp; hoists</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Trailers / site support">Request a quote →</a>
+        </div>
+      </details>
 
-      <div class="card">
-        <div class="ico">🛠️</div><h3>Laydown &amp; Staging Space</h3>
-        <p>Secure, fenced laydown/staging space on I-20 at the SH-139 interchange — plus office trailers, temp fencing, fuel &amp; dust control.</p>
-        <div class="tags"><span class="tag">Laydown yard</span><span class="tag">Office trailers</span><span class="tag">Fuel &amp; water</span></div>
-      </div>
+      <details class="card">
+        <summary>
+          <div class="thumb">
+            <svg viewBox="0 0 120 80" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="22" y="42" width="32" height="18" rx="1"/>
+              <path d="M22 48h32M22 54h32"/>
+              <rect x="58" y="34" width="32" height="26" rx="1"/>
+              <path d="M58 41h32M58 48h32M58 55h32"/>
+              <path d="M14 64h94"/>
+              <path d="M18 64v-9M104 64v-9" stroke-dasharray="3 3"/>
+            </svg>
+          </div>
+          <div class="cbody">
+            <h3>Laydown, Staging &amp; Industrial Outdoor Storage</h3>
+            <p>Secure, fenced industrial outdoor storage (IOS) and laydown/staging on I-20 at the SH-139 interchange — for containers, equipment, pipe and material, plus office trailers and site services.</p>
+            <span class="more">View items</span>
+          </div>
+        </summary>
+        <div class="detail">
+          <ul class="items">
+            <li>Industrial outdoor storage (IOS) yard</li>
+            <li>Fenced laydown / staging space</li>
+            <li>Container &amp; equipment storage</li>
+            <li>Pipe &amp; material storage</li>
+            <li>Office trailers</li>
+            <li>Temporary fencing</li>
+            <li>Fuel &amp; water service</li>
+            <li>Dust control</li>
+          </ul>
+          <a class="btn sm quotelink" href="#quote" data-equip="Laydown / staging / outdoor storage">Request a quote →</a>
+        </div>
+      </details>
 
     </div>
   </div>
@@ -269,7 +493,7 @@
             <option>Aerial lifts (boom / scissor)</option>
             <option>Trenchers / attachments</option>
             <option>Trailers / site support</option>
-            <option>Laydown / staging space</option>
+            <option>Laydown / staging / outdoor storage</option>
             <option>Multiple / not sure — help me spec it</option>
           </select>
         </div>
@@ -310,6 +534,16 @@
     </div>
   </div>
 </footer>
+
+<script>
+  // When a category's "Request a quote" link is clicked, pre-select it in the form.
+  document.querySelectorAll('a.quotelink').forEach(function(a){
+    a.addEventListener('click',function(){
+      var v=a.getAttribute('data-equip'),s=document.getElementById('equipment');
+      if(s){Array.prototype.some.call(s.options,function(o,i){if(o.text===v){s.selectedIndex=i;return true;}});}
+    });
+  });
+</script>
 
 </body>
 </html>
